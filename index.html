@@ -2,451 +2,149 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Travel Expenses">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Travel Expense Tracker</title>
-  
-  <link rel="manifest" href="data:application/json,%7B%22name%22:%22Travel%20Expense%20Tracker%22,%22short_name%22:%22Expenses%22,%22display%22:%22standalone%22,%22scope%22:%22/%22,%22start_url%22:%22.%22,%22background_color%22:%22%23FFFFFF%22,%22theme_color%22:%22%230A1628%22,%22orientation%22:%22portrait-primary%22,%22icons%22:%5B%7B%22src%22:%22data:image/svg+xml,%253Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20192%20192%27%253E%253Crect%20fill=%27%230A1628%27%20width=%27192%27%20height=%27192%27/%253E%253Ctext%20x=%2746%27%20y=%27130%27%20font-size=%2780%27%20font-weight=%27bold%27%20fill=%27white%27%20font-family=%27system-ui%27%253E%24%253C/text%253E%253C/svg%253E%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg+xml%22%7D%5D%7D">
-  
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    
-    html, body {
-      height: 100%;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #F5F5F5;
-      color: #1A1A2E;
-      -webkit-user-select: none;
-      user-select: none;
-    }
-    
     body {
-      display: flex;
-      flex-direction: column;
-      padding-top: max(1rem, env(safe-area-inset-top));
-      padding-bottom: max(1rem, env(safe-area-inset-bottom));
-      padding-left: max(1rem, env(safe-area-inset-left));
-      padding-right: max(1rem, env(safe-area-inset-right));
-      -webkit-app-region: drag;
-    }
-    
-    button, input, select, textarea {
-      -webkit-user-select: text;
-      user-select: text;
-    }
-    
-    #app { flex: 1; overflow-y: auto; }
-    
-    .container { max-width: 900px; margin: 0 auto; width: 100%; }
-    
-    h1 {
-      font-size: 28px;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-      color: #0A1628;
-    }
-    
-    .subtitle {
-      font-size: 14px;
-      color: #4A5270;
-      margin-bottom: 2rem;
-    }
-    
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 2rem;
-    }
-    
-    .stat-card {
-      background: white;
-      border: 1px solid #E0E0E0;
-      border-radius: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f5f5;
+      color: #333;
       padding: 1rem;
-      -webkit-app-region: no-drag;
     }
-    
-    .stat-label {
-      font-size: 12px;
-      color: #4A5270;
-      margin-bottom: 8px;
+    .container { max-width: 900px; margin: 0 auto; }
+    h1 { font-size: 28px; margin-bottom: 0.5rem; }
+    .subtitle { color: #666; margin-bottom: 2rem; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 2rem; }
+    .stat-card { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
+    .stat-label { font-size: 12px; color: #666; }
+    .stat-value { font-size: 24px; font-weight: 600; }
+    .card { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; }
+    .card h2 { font-size: 18px; margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; font-weight: 500; margin-bottom: 8px; }
+    input[type="text"], input[type="date"], input[type="number"], input[type="file"], textarea {
+      width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-family: inherit; font-size: 14px;
     }
-    
-    .stat-value {
-      font-size: 24px;
-      font-weight: 600;
-      color: #0A1628;
-    }
-    
-    .form-card {
-      background: white;
-      border: 1px solid #E0E0E0;
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 2rem;
-      -webkit-app-region: no-drag;
-    }
-    
-    .form-card h2 {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 1.5rem;
-      color: #0A1628;
-    }
-    
-    .form-group {
-      margin-bottom: 1.5rem;
-    }
-    
-    .form-group label {
-      display: block;
-      font-size: 14px;
-      font-weight: 500;
-      margin-bottom: 8px;
-      color: #0A1628;
-    }
-    
-    .form-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-    }
-    
-    input[type="text"],
-    input[type="date"],
-    input[type="number"],
-    input[type="file"] {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #E0E0E0;
-      border-radius: 8px;
-      font-size: 14px;
-      font-family: inherit;
-      -webkit-appearance: none;
-      appearance: none;
-      background: white;
-      color: #1A1A2E;
-    }
-    
-    input[type="file"] {
-      padding: 8px;
-    }
-    
-    input:focus {
-      outline: none;
-      border-color: #1E3A6E;
-      box-shadow: 0 0 0 2px rgba(30, 58, 110, 0.1);
-    }
-    
-    .image-preview {
-      margin-top: 12px;
-      max-width: 200px;
-      border-radius: 8px;
-      border: 1px solid #E0E0E0;
-    }
-    
-    .button-group {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    
-    button {
-      padding: 12px 20px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 500;
-      border: 1px solid #E0E0E0;
-      cursor: pointer;
-      background: white;
-      color: #0A1628;
-      -webkit-app-region: no-drag;
-      transition: all 0.2s;
-      -webkit-touch-callout: none;
-    }
-    
-    button:active {
-      transform: scale(0.98);
-    }
-    
-    .btn-primary {
-      background: #0A1628;
-      color: white;
-      border-color: #0A1628;
-      flex: 1;
-      min-width: 120px;
-    }
-    
-    .btn-secondary {
-      background: transparent;
-      color: #4A5270;
-      border-color: #E0E0E0;
-    }
-    
-    .btn-danger {
-      background: transparent;
-      color: #C41E1E;
-      border-color: #FFE0E0;
-    }
-    
-    .btn-success {
-      background: #138D35;
-      color: white;
-      border-color: #138D35;
-    }
-    
-    .export-section {
-      display: flex;
-      justify-content: flex-end;
-      margin-bottom: 2rem;
-    }
-    
-    .bills-section h2 {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 1rem;
-      color: #0A1628;
-    }
-    
-    .empty-state {
-      text-align: center;
-      padding: 2rem;
-      background: white;
-      border-radius: 12px;
-      border: 1px solid #E0E0E0;
-    }
-    
-    .empty-icon {
-      font-size: 48px;
-      margin-bottom: 12px;
-      opacity: 0.5;
-    }
-    
-    .empty-text {
-      color: #4A5270;
-      font-size: 14px;
-    }
-    
-    .bills-list {
-      display: grid;
-      gap: 12px;
-    }
-    
-    .bill-card {
-      background: white;
-      border: 1px solid #E0E0E0;
-      border-radius: 12px;
-      padding: 1.25rem;
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      gap: 1rem;
-      align-items: start;
-      -webkit-app-region: no-drag;
-    }
-    
-    .bill-image {
-      width: 80px;
-      height: 80px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid #E0E0E0;
-    }
-    
-    .bill-details {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-    
-    .bill-field {
-      min-width: 0;
-    }
-    
-    .bill-label {
-      font-size: 12px;
-      color: #4A5270;
-      margin-bottom: 4px;
-    }
-    
-    .bill-value {
-      font-size: 14px;
-      font-weight: 500;
-      color: #0A1628;
-      word-break: break-word;
-    }
-    
-    .bill-amount {
-      font-size: 16px;
-      font-weight: 600;
-    }
-    
-    .bill-actions {
-      display: flex;
-      gap: 8px;
-      flex-direction: column;
-    }
-    
-    .bill-actions button {
-      padding: 8px 12px;
-      font-size: 13px;
-      white-space: nowrap;
-    }
-    
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    button { padding: 10px 20px; border: 1px solid #ddd; border-radius: 6px; background: white; cursor: pointer; font-size: 14px; }
+    .btn-primary { background: #000; color: white; border-color: #000; flex: 1; }
+    .btn-success { background: #22863a; color: white; border-color: #22863a; }
+    .btn-secondary { background: transparent; color: #666; }
+    .btn-danger { background: transparent; color: #cb2431; }
+    .button-group { display: flex; gap: 12px; }
+    .image-preview { max-width: 150px; margin-top: 10px; border-radius: 6px; border: 1px solid #ddd; }
+    .bills-list { display: grid; gap: 12px; }
+    .bill-card { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 1.25rem; display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: start; }
+    .bill-image { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; }
+    .bill-details { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .bill-field { }
+    .bill-label { font-size: 12px; color: #666; margin-bottom: 4px; }
+    .bill-value { font-weight: 500; }
+    .bill-amount { font-size: 16px; font-weight: 600; }
+    .bill-actions { display: flex; gap: 8px; flex-direction: column; }
+    .bill-actions button { padding: 8px 12px; font-size: 12px; }
+    .empty-state { text-align: center; padding: 2rem; }
+    .empty-icon { font-size: 48px; margin-bottom: 12px; }
+    .export-btn { display: flex; justify-content: flex-end; margin-bottom: 2rem; }
     @media (max-width: 640px) {
+      .bill-card { grid-template-columns: 50px 1fr auto; }
+      .bill-image { width: 50px; height: 50px; }
+      .bill-details { grid-template-columns: 1fr; }
       h1 { font-size: 24px; }
-      .form-card { padding: 1rem; }
-      .bill-card {
-        grid-template-columns: 60px 1fr auto;
-        gap: 0.75rem;
-      }
-      .bill-image {
-        width: 60px;
-        height: 60px;
-      }
-      .bill-details {
-        grid-template-columns: 1fr;
-        gap: 0.5rem;
-      }
-      .stat-value {
-        font-size: 20px;
-      }
-    }
-    
-    .safe-area-padding {
-      padding-bottom: env(safe-area-inset-bottom);
     }
   </style>
 </head>
 <body>
-  <div id="app" class="container"></div>
-  
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/react.production.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/react-dom.production.min.js"></script>
+  <div id="root"></div>
   
   <script>
-    const { useState, useEffect } = React;
-    
-    function ExpenseTracker() {
-      const [bills, setBills] = useState(() => {
-        const stored = localStorage.getItem('travel-bills');
-        return stored ? JSON.parse(stored) : [];
-      });
-      
-      const [form, setForm] = useState({
-        invoiceNumber: '',
-        date: '',
-        location: '',
-        amount: '',
-        image: null,
-        imagePreview: null,
-      });
-      
-      const [editingId, setEditingId] = useState(null);
-      
-      useEffect(() => {
-        localStorage.setItem('travel-bills', JSON.stringify(bills));
-      }, [bills]);
-      
-      useEffect(() => {
-        if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('data:application/javascript,' + encodeURIComponent(`
-            const CACHE_NAME = 'travel-expenses-v1';
-            const urlsToCache = ['/'];
-            
-            self.addEventListener('install', event => {
-              event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache)));
-            });
-            
-            self.addEventListener('fetch', event => {
-              event.respondWith(
-                caches.match(event.request).then(response => response || fetch(event.request))
-              );
-            });
-          `)).catch(() => {});
-        }
-      }, []);
-      
-      const handleImageUpload = (e) => {
-        const file = e.target.files[0];
-        if (file) {
-          const reader = new FileReader();
-          reader.onload = (event) => {
-            setForm({
-              ...form,
-              image: event.target.result,
-              imagePreview: event.target.result,
-            });
-          };
-          reader.readAsDataURL(file);
-        }
-      };
-      
-      const handleAddBill = (e) => {
-        e.preventDefault();
-        
-        if (!form.invoiceNumber || !form.date || !form.location || !form.amount) {
-          alert('Please fill all required fields');
-          return;
-        }
-        
-        if (editingId) {
-          setBills(bills.map(b => 
-            b.id === editingId 
-              ? { ...form, id: editingId }
-              : b
-          ));
-          setEditingId(null);
-        } else {
-          setBills([...bills, {
-            ...form,
-            id: Date.now(),
-            dateAdded: new Date().toLocaleDateString()
-          }]);
-        }
-        
-        setForm({
+    class TravelExpenseApp {
+      constructor() {
+        this.bills = this.loadBills();
+        this.editingId = null;
+        this.form = {
           invoiceNumber: '',
           date: '',
           location: '',
           amount: '',
-          image: null,
-          imagePreview: null,
-        });
-      };
-      
-      const handleEditBill = (bill) => {
-        setForm(bill);
-        setEditingId(bill.id);
-        window.scrollTo(0, 0);
-      };
-      
-      const handleDeleteBill = (id) => {
-        if (confirm('Delete this bill?')) {
-          setBills(bills.filter(b => b.id !== id));
+          imagePreview: null
+        };
+        this.render();
+      }
+
+      loadBills() {
+        const stored = localStorage.getItem('travel-bills');
+        return stored ? JSON.parse(stored) : [];
+      }
+
+      saveBills() {
+        localStorage.setItem('travel-bills', JSON.stringify(this.bills));
+      }
+
+      handleImageUpload(file) {
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            this.form.imagePreview = e.target.result;
+            this.render();
+          };
+          reader.readAsDataURL(file);
         }
-      };
-      
-      const totalAmount = bills.reduce((sum, bill) => sum + (parseFloat(bill.amount) || 0), 0);
-      
-      const exportToCSV = () => {
+      }
+
+      handleAddBill(e) {
+        e.preventDefault();
+        if (!this.form.invoiceNumber || !this.form.date || !this.form.location || !this.form.amount) {
+          alert('Please fill all required fields');
+          return;
+        }
+
+        if (this.editingId) {
+          const index = this.bills.findIndex(b => b.id === this.editingId);
+          this.bills[index] = { ...this.form, id: this.editingId };
+          this.editingId = null;
+        } else {
+          this.bills.push({
+            ...this.form,
+            id: Date.now(),
+            dateAdded: new Date().toLocaleDateString()
+          });
+        }
+
+        this.saveBills();
+        this.form = { invoiceNumber: '', date: '', location: '', amount: '', imagePreview: null };
+        this.render();
+      }
+
+      handleEditBill(bill) {
+        this.form = { ...bill };
+        this.editingId = bill.id;
+        this.render();
+        window.scrollTo(0, 0);
+      }
+
+      handleDeleteBill(id) {
+        if (confirm('Delete this bill?')) {
+          this.bills = this.bills.filter(b => b.id !== id);
+          this.saveBills();
+          this.render();
+        }
+      }
+
+      handleCancel() {
+        this.editingId = null;
+        this.form = { invoiceNumber: '', date: '', location: '', amount: '', imagePreview: null };
+        this.render();
+      }
+
+      exportToCSV() {
         const headers = ['Invoice Number', 'Date', 'Location', 'Amount', 'Date Added'];
-        const rows = bills.map(bill => [
-          bill.invoiceNumber,
-          bill.date,
-          bill.location,
-          bill.amount,
-          bill.dateAdded
-        ]);
-        
+        const rows = this.bills.map(bill => [bill.invoiceNumber, bill.date, bill.location, bill.amount, bill.dateAdded]);
         let csv = headers.join(',') + '\n';
         rows.forEach(row => {
           csv += row.map(cell => `"${cell}"`).join(',') + '\n';
         });
-        
         const blob = new Blob([csv], { type: 'text/csv' });
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -454,176 +152,153 @@
         a.download = `travel-expenses-${new Date().toISOString().split('T')[0]}.csv`;
         a.click();
         window.URL.revokeObjectURL(url);
-      };
-      
-      return React.createElement('div', { style: { paddingBottom: '2rem' } },
-        // Header
-        React.createElement('div', { style: { marginBottom: '2rem' } },
-          React.createElement('h1', null, 'Travel Expenses'),
-          React.createElement('p', { className: 'subtitle' }, 'Capture bills, track amounts, and submit for reimbursement')
-        ),
+      }
+
+      render() {
+        const totalAmount = this.bills.reduce((sum, bill) => sum + (parseFloat(bill.amount) || 0), 0);
+        const html = `
+          <div class="container">
+            <h1>Travel Expenses</h1>
+            <p class="subtitle">Capture bills, track amounts, and submit for reimbursement</p>
+
+            ${this.bills.length > 0 ? `
+              <div class="stats">
+                <div class="stat-card">
+                  <div class="stat-label">Total bills</div>
+                  <div class="stat-value">${this.bills.length}</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">Total amount</div>
+                  <div class="stat-value">$${totalAmount.toFixed(2)}</div>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="card">
+              <h2>${this.editingId ? 'Edit bill' : 'Add new bill'}</h2>
+              <form id="billForm">
+                <div class="form-group">
+                  <label>Receipt photo</label>
+                  <input type="file" accept="image/*" id="imageInput" />
+                  ${this.form.imagePreview ? `<img src="${this.form.imagePreview}" class="image-preview" alt="Preview" />` : ''}
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Invoice number *</label>
+                    <input type="text" id="invoiceNumber" value="${this.form.invoiceNumber}" placeholder="e.g., INV-12345" />
+                  </div>
+                  <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" id="date" value="${this.form.date}" />
+                  </div>
+                  <div class="form-group">
+                    <label>Location *</label>
+                    <input type="text" id="location" value="${this.form.location}" placeholder="e.g., New York, NY" />
+                  </div>
+                  <div class="form-group">
+                    <label>Amount ($) *</label>
+                    <input type="number" step="0.01" id="amount" value="${this.form.amount}" placeholder="0.00" />
+                  </div>
+                </div>
+
+                <div class="button-group">
+                  <button type="submit" class="btn-primary">${this.editingId ? 'Update bill' : 'Add bill'}</button>
+                  ${this.editingId ? `<button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>` : ''}
+                </div>
+              </form>
+            </div>
+
+            ${this.bills.length > 0 ? `
+              <div class="export-btn">
+                <button class="btn-success" id="exportBtn">📥 Export to CSV</button>
+              </div>
+            ` : ''}
+
+            <div class="card">
+              <h2>Your bills (${this.bills.length})</h2>
+              ${this.bills.length === 0 ? `
+                <div class="empty-state">
+                  <div class="empty-icon">📄</div>
+                  <p>No bills added yet. Upload your first receipt to get started!</p>
+                </div>
+              ` : `
+                <div class="bills-list">
+                  ${this.bills.map(bill => `
+                    <div class="bill-card">
+                      ${bill.imagePreview ? `<img src="${bill.imagePreview}" class="bill-image" alt="Receipt" />` : ''}
+                      <div class="bill-details">
+                        <div class="bill-field">
+                          <div class="bill-label">Invoice</div>
+                          <div class="bill-value">${bill.invoiceNumber}</div>
+                        </div>
+                        <div class="bill-field">
+                          <div class="bill-label">Date</div>
+                          <div class="bill-value">${bill.date}</div>
+                        </div>
+                        <div class="bill-field">
+                          <div class="bill-label">Location</div>
+                          <div class="bill-value">${bill.location}</div>
+                        </div>
+                        <div class="bill-field">
+                          <div class="bill-label">Amount</div>
+                          <div class="bill-value bill-amount">$${parseFloat(bill.amount).toFixed(2)}</div>
+                        </div>
+                      </div>
+                      <div class="bill-actions">
+                        <button class="btn-secondary editBtn" data-id="${bill.id}">Edit</button>
+                        <button class="btn-danger deleteBtn" data-id="${bill.id}">Delete</button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+
+        document.getElementById('root').innerHTML = html;
+        this.attachEventListeners();
+      }
+
+      attachEventListeners() {
+        document.getElementById('billForm').addEventListener('submit', (e) => this.handleAddBill(e));
+        document.getElementById('imageInput').addEventListener('change', (e) => this.handleImageUpload(e.target.files[0]));
         
-        // Stats
-        bills.length > 0 && React.createElement('div', { className: 'stats' },
-          React.createElement('div', { className: 'stat-card' },
-            React.createElement('div', { className: 'stat-label' }, 'Total bills'),
-            React.createElement('div', { className: 'stat-value' }, bills.length)
-          ),
-          React.createElement('div', { className: 'stat-card' },
-            React.createElement('div', { className: 'stat-label' }, 'Total amount'),
-            React.createElement('div', { className: 'stat-value' }, '$' + totalAmount.toFixed(2))
-          )
-        ),
-        
-        // Form
-        React.createElement('div', { className: 'form-card' },
-          React.createElement('h2', null, editingId ? 'Edit bill' : 'Add new bill'),
-          React.createElement('form', { onSubmit: handleAddBill },
-            // Image Upload
-            React.createElement('div', { className: 'form-group' },
-              React.createElement('label', null, 'Receipt photo'),
-              React.createElement('input', {
-                type: 'file',
-                accept: 'image/*',
-                capture: 'environment',
-                onChange: handleImageUpload
-              }),
-              form.imagePreview && React.createElement('img', {
-                src: form.imagePreview,
-                alt: 'Receipt preview',
-                className: 'image-preview'
-              })
-            ),
-            
-            // Form Fields
-            React.createElement('div', { className: 'form-row' },
-              React.createElement('div', { className: 'form-group' },
-                React.createElement('label', null, 'Invoice number *'),
-                React.createElement('input', {
-                  type: 'text',
-                  value: form.invoiceNumber,
-                  onChange: (e) => setForm({ ...form, invoiceNumber: e.target.value }),
-                  placeholder: 'e.g., INV-12345'
-                })
-              ),
-              React.createElement('div', { className: 'form-group' },
-                React.createElement('label', null, 'Date *'),
-                React.createElement('input', {
-                  type: 'date',
-                  value: form.date,
-                  onChange: (e) => setForm({ ...form, date: e.target.value })
-                })
-              ),
-              React.createElement('div', { className: 'form-group' },
-                React.createElement('label', null, 'Location *'),
-                React.createElement('input', {
-                  type: 'text',
-                  value: form.location,
-                  onChange: (e) => setForm({ ...form, location: e.target.value }),
-                  placeholder: 'e.g., New York, NY'
-                })
-              ),
-              React.createElement('div', { className: 'form-group' },
-                React.createElement('label', null, 'Amount ($) *'),
-                React.createElement('input', {
-                  type: 'number',
-                  step: '0.01',
-                  value: form.amount,
-                  onChange: (e) => setForm({ ...form, amount: e.target.value }),
-                  placeholder: '0.00'
-                })
-              )
-            ),
-            
-            // Buttons
-            React.createElement('div', { className: 'button-group' },
-              React.createElement('button', { type: 'submit', className: 'btn-primary' },
-                editingId ? 'Update bill' : 'Add bill'
-              ),
-              editingId && React.createElement('button', {
-                type: 'button',
-                className: 'btn-secondary',
-                onClick: () => {
-                  setEditingId(null);
-                  setForm({
-                    invoiceNumber: '',
-                    date: '',
-                    location: '',
-                    amount: '',
-                    image: null,
-                    imagePreview: null,
-                  });
-                }
-              }, 'Cancel')
-            )
-          )
-        ),
-        
-        // Export Button
-        bills.length > 0 && React.createElement('div', { className: 'export-section' },
-          React.createElement('button', { className: 'btn-success', onClick: exportToCSV },
-            '📥 Export to CSV'
-          )
-        ),
-        
-        // Bills List
-        React.createElement('div', { className: 'bills-section' },
-          React.createElement('h2', null, `Your bills (${bills.length})`),
-          
-          bills.length === 0
-            ? React.createElement('div', { className: 'empty-state' },
-              React.createElement('div', { className: 'empty-icon' }, '📄'),
-              React.createElement('p', { className: 'empty-text' }, 'No bills added yet. Upload your first receipt to get started!')
-            )
-            : React.createElement('div', { className: 'bills-list' },
-              bills.map((bill) =>
-                React.createElement('div', { key: bill.id, className: 'bill-card' },
-                  // Image
-                  bill.imagePreview && React.createElement('img', {
-                    src: bill.imagePreview,
-                    alt: `Receipt ${bill.invoiceNumber}`,
-                    className: 'bill-image'
-                  }),
-                  
-                  // Details
-                  React.createElement('div', { className: 'bill-details' },
-                    React.createElement('div', { className: 'bill-field' },
-                      React.createElement('p', { className: 'bill-label' }, 'Invoice'),
-                      React.createElement('p', { className: 'bill-value' }, bill.invoiceNumber)
-                    ),
-                    React.createElement('div', { className: 'bill-field' },
-                      React.createElement('p', { className: 'bill-label' }, 'Date'),
-                      React.createElement('p', { className: 'bill-value' }, bill.date)
-                    ),
-                    React.createElement('div', { className: 'bill-field' },
-                      React.createElement('p', { className: 'bill-label' }, 'Location'),
-                      React.createElement('p', { className: 'bill-value' }, bill.location)
-                    ),
-                    React.createElement('div', { className: 'bill-field' },
-                      React.createElement('p', { className: 'bill-label' }, 'Amount'),
-                      React.createElement('p', { className: 'bill-value bill-amount' }, '$' + parseFloat(bill.amount).toFixed(2))
-                    )
-                  ),
-                  
-                  // Actions
-                  React.createElement('div', { className: 'bill-actions' },
-                    React.createElement('button', {
-                      className: 'btn-secondary',
-                      onClick: () => handleEditBill(bill)
-                    }, 'Edit'),
-                    React.createElement('button', {
-                      className: 'btn-danger',
-                      onClick: () => handleDeleteBill(bill.id)
-                    }, 'Delete')
-                  )
-                )
-              )
-            )
-        )
-      );
+        document.querySelectorAll('.editBtn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const id = parseInt(e.target.dataset.id);
+            const bill = this.bills.find(b => b.id === id);
+            this.handleEditBill(bill);
+          });
+        });
+
+        document.querySelectorAll('.deleteBtn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const id = parseInt(e.target.dataset.id);
+            this.handleDeleteBill(id);
+          });
+        });
+
+        document.getElementById('exportBtn')?.addEventListener('click', () => this.exportToCSV());
+
+        const cancelBtn = document.getElementById('cancelBtn');
+        if (cancelBtn) {
+          cancelBtn.addEventListener('click', () => this.handleCancel());
+        }
+
+        // Update form inputs in real-time
+        document.getElementById('invoiceNumber').addEventListener('change', (e) => this.form.invoiceNumber = e.target.value);
+        document.getElementById('date').addEventListener('change', (e) => this.form.date = e.target.value);
+        document.getElementById('location').addEventListener('change', (e) => this.form.location = e.target.value);
+        document.getElementById('amount').addEventListener('change', (e) => this.form.amount = e.target.value);
+      }
     }
-    
-    ReactDOM.render(React.createElement(ExpenseTracker), document.getElementById('app'));
+
+    // Initialize app when page loads
+    window.addEventListener('DOMContentLoaded', () => {
+      new TravelExpenseApp();
+    });
   </script>
 </body>
 </html>
